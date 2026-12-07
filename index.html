@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satria Iman Prawira</title>
-<meta name="description" content="Satria Iman Prawira, project manager and IT Business Analyst & QA Specialist with 7+ years across banking, government digital projects, and enterprise systems.">
+<meta name="description" content="Satria Iman Prawira helps SMEs, software houses and IT vendors plan, document, test and monitor their systems. Business analyst, QA specialist and project manager with 7+ years of experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday-professional: tenang, matang, ringkas seperti kartu nama yang rapi
-   IDEA sebuah reel video vertikal kecil: profil kerja yang "diputar", bukan dibaca panjang
-   PICTURE deretan thumbnail 9:16 kecil di sisi kanan hero; video diambil dari link YouTube/TikTok/IG
+/* VOICE everyday-professional: tenang, matang, langsung ke manfaat untuk klien
+   IDEA kartu nama konsultan: siapa yang dibantu, apa yang dikirim, bukti, cara mulai
+   PICTURE panel "who I help" di hero + kartu proyek nyata; video tampil otomatis begitu link diisi
    COLOUR pastel kalem: batu #f5f4f1, band slate pudar #d3dce3, sage #e4e9e2, tinta #1f262c, aksen slate tua #3e5666
-   TYPE Archivo 800 untuk judul + Inter untuk teks, ukuran sedang
-   LAYOUT laptop: judul + tombol kiri, 4 short kanan, dasar sejajar; HP: judul, tombol, short 2x2 */
-:root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#15181b);--ink:light-dark(#1f262c,#e6e9ec);--mute:light-dark(#5d666e,#9fa8b0);--cob:light-dark(#d3dce3,#222c35);--cobd:light-dark(#bfcad3,#1a2229);--tint:light-dark(#e4e9e2,#1b211d);--rec:light-dark(#b5735c,#c98a72);--acc:light-dark(#3e5666,#a9c0cf);--line:light-dark(#d6d9d6,#2c3339);--card:light-dark(#fbfaf8,#1c2126);--glass:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06))}
+   TYPE Archivo untuk judul + Inter untuk teks, ukuran sedang
+   LAYOUT laptop: judul + tombol kiri, dua kartu target klien kanan, dasar sejajar; HP: bertumpuk */
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#15181b);--ink:light-dark(#1f262c,#e6e9ec);--mute:light-dark(#5d666e,#9fa8b0);--cob:light-dark(#d3dce3,#222c35);--cobd:light-dark(#bfcad3,#1a2229);--tint:light-dark(#e4e9e2,#1b211d);--rec:light-dark(#b5735c,#c98a72);--acc:light-dark(#3e5666,#a9c0cf);--line:light-dark(#d6d9d6,#2c3339);--card:light-dark(#fbfaf8,#1c2126);--glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--chipbg:light-dark(#e9eef1,#243039)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em;line-height:1.15;margin:0;text-wrap:balance}
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
 h3{font-size:16px;font-weight:700}
 p{margin:0}
@@ -28,10 +28,12 @@ a{color:inherit}
 img,svg{max-width:100%}
 .band{padding-block:clamp(36px,5vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1140px;margin:0 auto}
+/* semua teks rata kiri-kanan */
+p,li,.facet span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;font-size:14px;background:none;color:inherit;font-family:inherit}
 .btn.solid{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
-.btn:focus-visible,.chip:focus-visible,.frame:focus-visible,.ways a:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+.btn:focus-visible,.chip:focus-visible,.frame:focus-visible,.ways a:focus-visible,.mode:focus-visible,.watch:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
 nav{position:sticky;top:0;z-index:20;background:var(--cob);color:var(--ink);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
 .logo{font:800 18px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
@@ -39,49 +41,65 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wra
 .links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;font-size:14px}
 .links a{text-decoration:none;opacity:.85;padding:6px 0}
 .links a:hover{opacity:1;text-decoration:underline}
+.mode{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--glass);color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
+.mode svg{width:16px;height:16px}
+.mode .sun{display:none}
+.mode.dark .sun{display:block}
+.mode.dark .moon{display:none}
 /* hero */
 .hero{background:var(--cob)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px;align-items:end}
 .hero h1{font-size:clamp(24px,2.5vw,32px);font-weight:700;line-height:1.2}
-.role{font-size:16px;color:var(--mute);max-width:34em;margin-top:14px}
+.role{font-size:16px;color:var(--mute);max-width:36em;margin-top:14px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.reelhead{margin-bottom:10px;font-size:13px;color:var(--mute)}
-/* video thumbnail kecil */
-.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font-family:inherit;background:#555;display:block;width:100%}
-.frame svg,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame .tag{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;font-size:13px;font-weight:500;line-height:1.5}
-.frame .tag i{width:6px;height:6px;border-radius:50%;background:var(--rec)}
-.frame.soon .tag i{background:#e3d3a8}
-.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:32px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));font:600 13px/1.25 Inter,sans-serif}
-.frame .play{position:absolute;left:50%;top:44%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .25s}
-.frame .play::after{content:"";border-left:11px solid #1f262c;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.frame:hover .play{transform:scale(1.1)}
-.frame.soon .play{opacity:.6}
+.whohead{margin-bottom:10px;font-size:13px;color:var(--mute)}
+.who{display:grid;gap:12px}
+.wcard{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px}
+.wcard .ic{grid-row:span 2}
+.wcard p{font-size:14px;color:var(--mute);line-height:1.55}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chipbg);color:var(--acc)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* section head */
+.tint{background:var(--tint)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:24px}
+.head p{color:var(--mute);max-width:34em;font-size:14px}
+/* layanan */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.sv .t{display:flex;gap:12px;align-items:center}
+.sv .for{font-size:14px;color:var(--mute)}
+.sv .for b{color:var(--ink);font-weight:600}
+.sv .get{font-size:13px;font-weight:600;color:var(--ink);margin-top:2px}
+.sv ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.sv li+li{margin-top:2px}
+.sv .foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.pill{font-size:13px;background:var(--chipbg);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.watch{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
+.watch::before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+/* proyek */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.pj .where{font-size:13px;color:var(--acc);font-weight:600}
+.pj p{font-size:14px;color:var(--mute);line-height:1.55}
+.pj .rel{font-size:13px;color:var(--ink);background:var(--chipbg);border-radius:10px;padding:8px 12px;margin-top:4px}
+/* alur kerja */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start}
+.st .ic{grid-row:span 2;background:var(--card);border:1px solid var(--line)}
+.st p{font-size:14px;color:var(--mute)}
 /* tentang */
 .about{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:stretch}
 .portrait{aspect-ratio:4/5;width:100%;height:auto;align-self:start;border-radius:16px;overflow:hidden;background:var(--tint)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .sum{display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
 .sum h2{margin-bottom:2px}
-.sum p{color:var(--mute);font-size:16.5px;line-height:1.7}
-/* semua teks rata kiri-kanan */
-p,li,.facet span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
-/* tombol light/dark */
-.mode{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--glass);color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
-.mode svg{width:16px;height:16px}
-.mode .sun{display:none}
-.mode.dark .sun{display:block}
-.mode.dark .moon{display:none}
-.mode:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+.sum p{color:var(--mute);font-size:16px;line-height:1.7}
 .facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:28px}
 .facet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .facet b{display:block;font-size:14px;margin-bottom:6px}
 .facet span{font-size:13px;color:var(--mute);line-height:1.5;display:block}
 /* pengalaman */
-.tint{background:var(--tint)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:24px}
-.head p{color:var(--mute);max-width:32em;font-size:14px}
 .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
@@ -90,33 +108,31 @@ p,li,.facet span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto
 .job .co{font-size:13px;color:var(--mute);line-height:1.4}
 .job time{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--acc)}
 .now{display:inline-block;background:var(--rec);color:#fff;font:600 12px Inter,sans-serif;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
-/* layanan */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
-.sv .frame .cap{display:none}
-.sv .frame .tag{display:none}
-.sv .body{display:grid;gap:6px;align-content:start}
-.sv p{color:var(--mute);font-size:14px;line-height:1.5}
-.sv ul{margin:0;padding-left:16px;font-size:13px;color:var(--mute)}
-.sv .btn{justify-self:start;margin-top:4px}
 /* video */
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font-family:inherit;background:#555;display:block;width:100%}
+.frame svg,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .tag{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;font-size:13px;font-weight:500;line-height:1.5}
+.frame .tag i{width:6px;height:6px;border-radius:50%;background:var(--rec)}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:32px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));font:600 13px/1.25 Inter,sans-serif}
+.frame .play{position:absolute;left:50%;top:44%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .25s}
+.frame .play::after{content:"";border-left:11px solid #1f262c;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.frame:hover .play{transform:scale(1.1)}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.empty{color:var(--mute);padding:24px 0}
 /* kontak */
 .contact{background:var(--cob)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
-.contact h2{font-size:clamp(26px,3vw,36px)}
+.contact h2{font-size:clamp(26px,3vw,34px)}
 .contact p{color:var(--mute);margin-top:12px;max-width:34em}
+.contact .btn{margin-top:20px}
 .ways{display:grid;gap:8px}
 .ways a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:13px 18px;border-radius:12px;background:var(--glass);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
 .ways a:hover{background:var(--card)}
 .ways small{color:var(--mute);font-weight:400;font-size:14px;overflow-wrap:anywhere}
 footer{background:var(--cobd);padding:18px max(5vw,16px);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin-top:18px;max-width:60em}
+footer .wrap{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;color:var(--mute)}
 /* dialog */
 dialog{border:0;padding:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(92vw,720px);max-height:92vh;overflow:auto}
 dialog::backdrop{background:rgba(15,18,22,.6)}
@@ -128,11 +144,11 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 .dlg .info{display:grid;gap:12px;align-content:start}
 .dlg .info p{color:var(--mute)}
 .x{justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:22px;cursor:pointer}
-@media(max-width:600px){.tl::before{display:none}}
-@media(max-width:860px){.top,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.svc,.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.about{display:flow-root}.portrait{float:left;width:132px;margin:4px 16px 8px 0}.sum{display:block}.sum h2{margin-bottom:10px}.sum p+p{margin-top:10px}}
+@media(max-width:600px){.links{display:none}.mode{margin-left:auto}.tl::before{display:none}.tl{gap:8px}.job{padding:10px;gap:6px}.logo2{width:44px;height:44px;font-size:14px}.job h3{font-size:13.5px}.job .co,.job time{font-size:12.5px}.job time{white-space:normal}.sum p{font-size:15px}.dlg{grid-template-columns:minmax(0,1fr)}.player{max-width:240px;width:100%;justify-self:center}}
 @media(max-width:480px){.portrait{width:108px;margin-right:14px}.sum p{font-size:14.5px;line-height:1.6}}
-@media(max-width:600px){.links{display:none}.tl{gap:8px}.job{padding:10px;gap:6px}.logo2{width:44px;height:44px;font-size:14px}.job h3{font-size:13.5px}.job .co,.job time{font-size:12.5px}.job time{white-space:normal}.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.sum p{font-size:15px}.mode{margin-left:auto}.dlg{grid-template-columns:minmax(0,1fr)}.player{max-width:240px;width:100%;justify-self:center}.sv{grid-template-columns:80px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame .play{transition:none}}
 </style>
 </head>
@@ -141,7 +157,7 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Satria Prawira</a>
     <div class="links">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#videos">Videos</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#videos" id="navVideos" hidden>Videos</a><a href="#contact">Contact</a>
     </div>
     <button class="mode" id="mode" type="button" aria-label="Switch to dark mode">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
@@ -154,35 +170,77 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 <header class="hero band" id="top">
   <div class="wrap top">
     <div>
-      <h1>Hi, I'm Satria. I'm now open to independent projects that strengthen business processes.</h1>
-      <p class="role">Project manager and IT Business Analyst&nbsp;&amp;&nbsp;QA Specialist with 7+ years across banking, government digital projects, and enterprise systems. I have led procurement, HRIS, request, correspondence, CSR, and mustahik systems, and I take on projects where that experience fits.</p>
+      <h1>Hi, I'm Satria. I help growing businesses and software teams build the right system and launch it with confidence.</h1>
+      <p class="role">Business analyst, QA specialist and project manager with 7+ years in banking, public-sector and enterprise systems. Now taking on independent projects: from mapping your process and writing clear requirements, to testing before launch and dashboards that show how your operation is running.</p>
       <div class="cta">
-        <a class="btn solid" href="#contact">Let's talk</a>
-        <a class="btn" href="https://www.linkedin.com/in/satria-perwira-72bb501b3/" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a class="btn solid wa" href="https://wa.me/6285121807173" data-msg="Hi Satria, I'd like to book a free 30-minute consultation." target="_blank" rel="noopener">Book a free 30-min call</a>
+        <a class="btn" href="#services">See services</a>
       </div>
     </div>
     <div>
-      <div class="reelhead">Get to know me in short videos</div>
-      <div class="reel" id="reel" aria-label="Intro videos"></div>
+      <div class="whohead">Who I work with</div>
+      <div class="who">
+        <div class="wcard">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></span>
+          <h3>Growing businesses</h3>
+          <p>Travel, logistics, inventory and other operations that have outgrown spreadsheets and need a proper system or a monitoring dashboard.</p>
+        </div>
+        <div class="wcard">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+          <h3>Software houses &amp; IT vendors</h3>
+          <p>Extra business analysis or QA capacity for client projects, from requirement workshops to UAT sign-off, working inside your team.</p>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<section class="band" id="about">
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I can do for you</h2>
+      <p>Each service has a clear scope, clear deliverables and an agreed timeline before any work starts.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band tint" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected projects</h2>
+      <p>Work from my employment history, and how the same approach applies to your business.</p>
+    </div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How we work together</h2></div>
+    <div class="steps">
+      <div class="st"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Free 30-minute call</h3><p>You explain the business problem or the project. I ask questions and tell you honestly whether I am the right fit.</p></div>
+      <div class="st"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Scope and quote</h3><p>A short written proposal: what will be delivered, the timeline, and a fixed price or monthly rate.</p></div>
+      <div class="st"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></span><h3>Delivery and handover</h3><p>Regular progress updates, documents your team can keep using, and a handover session at the end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="about">
   <div class="wrap">
     <div class="about">
       <div class="portrait"><img src="foto.jpg" alt="Photo of Satria Iman Prawira" width="255" height="255"></div>
       <div class="sum">
         <h2>About me</h2>
-        <p>I bridge business teams, developers, vendors, and stakeholders: gathering requirements, turning them into BRDs, ERDs, and API specifications, then making sure the result passes UAT and is ready for real users.</p>
-        <p>Master of Communication Management from the University of Indonesia and Bachelor of Informatics Engineering from Gunadarma University. Based in Jakarta, open to relocating to Singapore or Malaysia.</p>
+        <p>I bridge business owners, developers, vendors and users: gathering requirements, turning them into BRDs, ERDs and API specifications, then making sure the result passes UAT and is ready for real users.</p>
+        <p>Master of Communication Management from the University of Indonesia and Bachelor of Informatics Engineering from Gunadarma University, so I am comfortable speaking both business and technical language. Based in Jakarta.</p>
       </div>
     </div>
     <div class="facets" id="skills"></div>
   </div>
 </section>
 
-<section class="band tint" id="experience">
+<section class="band" id="experience">
   <div class="wrap">
     <div class="head">
       <h2>Work experience</h2>
@@ -192,41 +250,31 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   </div>
 </section>
 
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2>Services</h2>
-      <p>Click a thumbnail to watch a short walkthrough of each service.</p>
-    </div>
-    <div class="svc" id="svc"></div>
-  </div>
-</section>
-
-<section class="band tint" id="videos">
+<section class="band tint" id="videos" hidden>
   <div class="wrap">
     <div class="head">
       <h2>Short videos</h2>
       <div class="filters" id="filters" role="group" aria-label="Filter videos"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Videos marked "Soon" are still in production. Follow me on LinkedIn for new releases.</p>
   </div>
 </section>
 
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <h2>Need an analyst for your digital project?</h2>
-      <p>Tell me about the system or product you are building. I am open to freelance, contract, and full-time opportunities.</p>
+      <h2>Tell me what you are building</h2>
+      <p>A new system, a process that needs fixing, or a release that needs testing. Send a short message and we can schedule a free 30-minute call.</p>
+      <a class="btn solid wa" href="https://wa.me/6285121807173" data-msg="Hi Satria, I'd like to book a free 30-minute consultation." target="_blank" rel="noopener">Book a free 30-min call</a>
     </div>
     <div class="ways">
-      <a href="https://wa.me/6285121807173" target="_blank" rel="noopener">WhatsApp <small>+62 851-2180-7173</small></a>
+      <a class="wa" href="https://wa.me/6285121807173" data-msg="Hi Satria, I found your website and would like to discuss a project." target="_blank" rel="noopener">WhatsApp <small>+62 851-2180-7173</small></a>
       <a href="mailto:satigadget@gmail.com">Email <small>satigadget@gmail.com</small></a>
       <a href="https://www.linkedin.com/in/satria-perwira-72bb501b3/" target="_blank" rel="noopener">LinkedIn <small>linkedin.com/in/satria-perwira-72bb501b3</small></a>
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Satria Iman Prawira</span><span>Jakarta, Indonesia</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Satria Iman Prawira, Jakarta</span><span>Also open to full-time roles in Singapore and Malaysia.</span></div></footer>
 
 <dialog id="dlg" aria-label="Play video">
   <div class="dlg">
@@ -248,14 +296,27 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
    - YouTube / YouTube Shorts : https://youtube.com/shorts/XXXXXXXXXXX
    - TikTok                   : https://www.tiktok.com/@akun/video/1234567890
    - Instagram Reels          : https://www.instagram.com/reel/XXXXXXX/
-   Video tetap tersimpan di platform tersebut, situs ini hanya menampilkan
-   (embed), jadi situs tetap ringan. Biarkan url "" untuk label "Soon".
+   - Video layanan (svcs.url): muncul tombol "Watch explainer" di kartu layanan.
+   - Daftar "videos": bagian Short videos baru tampil kalau minimal 3 link terisi.
    ===================================================================== */
-const intro={n:"Hi, I'm Satria",url:"",d:"A quick introduction: who I am, where I have worked, and the problems I can help you solve."};
+const ICON={
+  doc:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  check:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>',
+  team:'<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6"/>'
+};
 const svcs=[
-  {n:"Requirements Analysis & Documentation",v:"From meeting to BRD",url:"",d:"Gathering stakeholder needs and writing them up clearly for the development team.",b:["BRD, ERD, process maps","User stories & API specs"]},
-  {n:"Manual QA & UAT Coordination",v:"How I run UAT",url:"",d:"Making sure the system meets business needs before it goes live.",b:["Test plans & test scripts","Manual, regression, UAT sign-off"]},
-  {n:"Wireframes & Data Dashboards",v:"A Figma wireframe in 60 seconds",url:"",d:"Visualising app flows and data so decisions are made faster.",b:["Figma wireframes & mockups","Looker Studio dashboards"]}
+  {i:"doc",n:"System requirements & blueprint",for:"Businesses planning a new app or replacing spreadsheets, before talking to a developer.",get:["Current and future process map","BRD, ERD and user stories","Clickable wireframes in Figma"],fmt:"Fixed-scope project",url:""},
+  {i:"chart",n:"Monitoring dashboard",for:"Owners who want to see bookings, stock, shipments or sales at a glance, every day.",get:["Looker Studio dashboard on your sheets or database","Key metrics agreed with you","Handover so your team can maintain it"],fmt:"Fixed-scope project",url:""},
+  {i:"check",n:"QA & UAT before launch",for:"Businesses and vendors about to release a system or a major update.",get:["Test scenarios and test scripts","Manual and regression testing with bug reports","UAT coordination through to sign-off"],fmt:"Per release",url:""},
+  {i:"team",n:"BA & QA support for software houses",for:"Software houses and IT vendors short on analysts for a client project.",get:["Requirement workshops with your client","BRD, API documentation and test scripts","Working within your team's tools and rhythm"],fmt:"Per project or monthly",url:""}
+];
+/* Proyek diambil dari CV. Ubah teks "rel" kalau ingin menyesuaikan target klien. */
+const projects=[
+  {n:"Real-time revenue and donation dashboard",w:"BAZNAS BAZIS Pemprov DKI",d:"Built Looker Studio dashboards that let management track revenue and donation data in real time instead of waiting for manual reports.",rel:"The same approach works for daily bookings, stock levels, shipments or sales."},
+  {n:"Fixed asset and e-procurement modules",w:"PT Mitra Tekno Madani (PNM affiliate)",d:"Mapped fixed asset management workflows and worked with an external vendor on white-label e-procurement and lease accounting modules.",rel:"Relevant for inventory, purchasing and asset tracking in growing companies."},
+  {n:"Command centre monitoring during national events",w:"KORLANTAS project, PT Transnovasi Bangun Persada",d:"Designed workflows for a mobile app and a web command centre, then managed live data updates during Operasi Ketupat, Nataru and the G20 Summit.",rel:"Experience with monitoring screens that must stay accurate under pressure."},
+  {n:"Digital banking UAT and launch support",w:"PT Bank KEB Hana Indonesia",d:"Coordinated UAT and closed beta testing for loan channeling and Tokopedia payment binding, and prepared root cause analysis for production issues.",rel:"The testing discipline vendors need before handing a system to their client."}
 ];
 const videos=[
   {n:"What is a BRD?",k:"Business Analysis",url:""},
@@ -273,7 +334,8 @@ const skills=[
   ["Tools & Analytics","Figma, Postman, Looker Studio, DBeaver (SQL), Draw.io, Trello, ClickUp"],
   ["Certifications","ISO 9001 & 37001 Awareness, Tableau Data Visualization, Manual QA Testing Bootcamp"]
 ];
-/* "m" = inisial pada thumbnail. Bisa diganti logo: isi "logo":"logo-baznas.png" */
+/* hide:1 = tidak ditampilkan di situs (tetap ada di LinkedIn). Hapus hide:1 untuk menampilkannya lagi.
+   "m" = inisial pada thumbnail. Bisa diganti logo: isi "logo":"logo-baznas.png" */
 const jobs=[
   {t:"Jan 2024 – Present",r:"IT Business Analyst & Technical Writer",c:"BAZNAS BAZIS Pemprov DKI",m:"BZ",now:1},
   {t:"Aug – Dec 2023",r:"Associate Project Manager",c:"PT Bank KEB Hana Indonesia",m:"KH",hide:1},
@@ -283,6 +345,8 @@ const jobs=[
 ];
 const pal=[["#6f8597","#c9d4dc"],["#a39385","#e2dad1"],["#879883","#d6ded2"],["#7c8893","#cfd5da"],["#9c8a80","#ddd3cc"],["#4f5f6c","#a7b4be"],["#a59f8a","#e0dccf"],["#6f877f","#c8d6d0"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WA="https://wa.me/6285121807173";
+const waLink=msg=>WA+"?text="+encodeURIComponent(msg);
 /* light / dark mode */
 const root=document.documentElement,modeBtn=document.getElementById("mode"),modeTxt=document.getElementById("modeTxt");
 const sysDark=()=>window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
@@ -292,6 +356,8 @@ try{const saved=localStorage.getItem("theme");if(saved==="dark"||saved==="light"
 syncMode();
 modeBtn.addEventListener("click",()=>{const next=isDark()?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("theme",next);}catch(e){}syncMode();});
 new MutationObserver(syncMode).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+/* WhatsApp dengan pesan terisi */
+for(const a of document.querySelectorAll("a.wa[data-msg]"))a.href=waLink(a.dataset.msg);
 const parse=u=>{
   if(!u)return null;let m;
   if(m=u.match(/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/))return{src:"YouTube",embed:"https://www.youtube.com/embed/"+m[1]+"?rel=0",thumb:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg",url:u};
@@ -309,41 +375,47 @@ const all=[];
 const frame=(v,p)=>{
   const i=all.push({...v,p})-1;const m=parse(v.url);
   const img=m&&m.thumb?`<img src="${esc(m.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:"";
-  return `<button class="frame${m?"":" soon"}" data-i="${i}" aria-label="${m?"Play video":"Coming soon"}: ${esc(v.n)}">${poster(p,i+1)}${img}<span class="tag"><i></i>${m?esc(m.src):"Soon"}</span><span class="play"></span><span class="cap">${esc(v.n)}</span></button>`;
+  return `<button class="frame" data-i="${i}" aria-label="Play video: ${esc(v.n)}">${poster(p,i+1)}${img}<span class="tag"><i></i>${esc(m.src)}</span><span class="play"></span><span class="cap">${esc(v.n)}</span></button>`;
 };
-document.getElementById("reel").innerHTML=[frame(intro,0),...svcs.map((s,i)=>frame({n:s.v,url:s.url,d:s.d},i+1))].join("");
+/* layanan */
+document.getElementById("svc").innerHTML=svcs.map((s,i)=>{
+  let watch="";
+  if(parse(s.url)){const k=all.push({n:s.n,url:s.url,d:s.for,p:i})-1;watch=`<button class="watch" data-i="${k}">Watch explainer</button>`;}
+  return `<article class="sv"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${ICON[s.i]}</svg></span><h3>${esc(s.n)}</h3></div><p class="for"><b>For:</b> ${esc(s.for)}</p><div class="get">You get</div><ul>${s.get.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="foot"><span class="pill">${esc(s.fmt)}</span><div class="acts">${watch}<a class="btn sm" href="${esc(waLink("Hi Satria, I'm interested in your \""+s.n+"\" service."))}" target="_blank" rel="noopener">Ask about this</a></div></div></article>`;
+}).join("");
+/* proyek */
+document.getElementById("proj").innerHTML=projects.map(p=>`<article class="pj"><h3>${esc(p.n)}</h3><div class="where">${esc(p.w)}</div><p>${esc(p.d)}</p><div class="rel">${esc(p.rel)}</div></article>`).join("");
 document.getElementById("skills").innerHTML=skills.map(([a,b])=>`<div class="facet"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
-/* hide:1 = tidak ditampilkan di situs (tetap ada di LinkedIn). Hapus hide:1 untuk menampilkannya lagi. */
 document.getElementById("tl").innerHTML=jobs.filter(j=>!j.hide).map((j,i)=>{
   const [a,b]=pal[i%pal.length];
   const th=j.logo?`<img src="${esc(j.logo)}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff">`:esc(j.m);
   return `<article class="job"><div class="logo2" style="background:linear-gradient(135deg,${b},${a})">${th}</div><h3>${esc(j.r)}${j.now?'<span class="now">Now</span>':""}</h3><div class="co">${esc(j.c)}</div><time>${esc(j.t)}</time></article>`;
 }).join("");
-document.getElementById("svc").innerHTML=svcs.map((s,i)=>`<article class="sv">${frame({n:s.v,url:s.url,d:s.d},i+1)}<div class="body"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn sm" href="#contact">Discuss</a></div></article>`).join("");
-const cats=["All",...new Set(videos.map(w=>w.k))];let cur="All";
-const fEl=document.getElementById("filters"),gEl=document.getElementById("grid");
-const pIdx={"Business Analysis":0,"QA & Testing":2,"Tools":3};
-const renderVideos=()=>{
-  fEl.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  const list=videos.filter(w=>cur==="All"||w.k===cur);
-  gEl.innerHTML=list.length?list.map((w,i)=>frame({...w,d:"A short video from the "+w.k+" series."},(pIdx[w.k]??5)+(i%2?4:0))).join(""):'<p class="empty">No videos in this category yet.</p>';
-};
-renderVideos();
-fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderVideos();});
+/* video: tampil hanya jika minimal 3 link terisi */
+const live=videos.filter(v=>parse(v.url));
+if(live.length>=3){
+  document.getElementById("videos").hidden=false;document.getElementById("navVideos").hidden=false;
+  const cats=["All",...new Set(live.map(w=>w.k))];let cur="All";
+  const fEl=document.getElementById("filters"),gEl=document.getElementById("grid");
+  const pIdx={"Business Analysis":0,"QA & Testing":2,"Tools":3};
+  const renderVideos=()=>{
+    fEl.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    gEl.innerHTML=live.filter(w=>cur==="All"||w.k===cur).map((w,i)=>frame({...w,d:"A short video from the "+w.k+" series."},(pIdx[w.k]??5)+(i%2?4:0))).join("");
+  };
+  renderVideos();
+  fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderVideos();});
+}
+/* pemutar video */
 const dlg=document.getElementById("dlg"),player=document.getElementById("player"),dlink=document.getElementById("dlink");
 document.body.addEventListener("click",e=>{
-  const f=e.target.closest(".frame");if(!f||f.closest("dialog"))return;
-  const v=all[+f.dataset.i];if(!v)return;const m=parse(v.url);
+  const f=e.target.closest(".frame,.watch");if(!f||f.closest("dialog"))return;
+  const v=all[+f.dataset.i];if(!v)return;const m=parse(v.url);if(!m)return;
   document.getElementById("dtitle").textContent=v.n;
   document.getElementById("ddesc").textContent=v.d||"";
   dlink.textContent="";
-  if(m&&m.embed){
-    player.innerHTML=`<iframe src="${esc(m.embed)}" title="${esc(v.n)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  }else{
-    player.innerHTML=`<div class="frame${m?"":" soon"}">${poster(v.p,99)}<span class="tag"><i></i>${m?esc(m.src):"Soon"}</span><span class="cap">${esc(v.n)}</span></div>`;
-  }
-  if(m){const a=document.createElement("a");a.className="btn solid";a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent="Open on "+m.src;dlink.appendChild(a);}
-  else dlink.textContent="This video is in production. Follow me on LinkedIn for updates.";
+  if(m.embed)player.innerHTML=`<iframe src="${esc(m.embed)}" title="${esc(v.n)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  else player.innerHTML=`<div class="frame">${poster(v.p,99)}<span class="tag"><i></i>${esc(m.src)}</span><span class="cap">${esc(v.n)}</span></div>`;
+  const a=document.createElement("a");a.className="btn solid";a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent="Open on "+m.src;dlink.appendChild(a);
   try{dlg.showModal();}catch(err){dlg.setAttribute("open","");}
 });
 dlg.addEventListener("close",()=>{player.innerHTML="";});
