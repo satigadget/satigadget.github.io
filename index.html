@@ -18,6 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#15181b);--ink:light-dark(#1f262c,#e6e9ec);--mute:light-dark(#5d666e,#9fa8b0);--cob:light-dark(#d3dce3,#222c35);--cobd:light-dark(#bfcad3,#1a2229);--tint:light-dark(#e4e9e2,#1b211d);--rec:light-dark(#b5735c,#c98a72);--acc:light-dark(#3e5666,#a9c0cf);--line:light-dark(#d6d9d6,#2c3339);--card:light-dark(#fbfaf8,#1c2126);--glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--chipbg:light-dark(#e9eef1,#243039)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em;line-height:1.15;margin:0;text-wrap:balance}
@@ -170,11 +171,12 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 <header class="hero band" id="top">
   <div class="wrap top">
     <div>
-      <h1>Hi, I'm Satria. I help growing businesses and software teams build the right system and launch it with confidence.</h1>
-      <p class="role">Business analyst, QA specialist and project manager with 7+ years in banking, public-sector and enterprise systems. Now taking on independent projects: from mapping your process and writing clear requirements, to testing before launch and dashboards that show how your operation is running.</p>
+      <h1>Hi, I'm Satria. I help companies plan, document and test their systems.</h1>
+      <p class="role">7+ years as a business analyst, QA specialist and project manager. I help businesses tidy up their processes, get their systems working, and see their data clearly.</p>
       <div class="cta">
         <a class="btn solid wa" href="https://wa.me/6285121807173" data-msg="Hi Satria, I'd like to book a free 30-minute consultation." target="_blank" rel="noopener">Book a free 30-min call</a>
-        <a class="btn" href="#services">See services</a>
+        <button class="btn" id="introBtn" type="button" hidden>Watch 1-min intro</button>
+        <a class="btn" href="#services" id="svcBtn">See services</a>
       </div>
     </div>
     <div>
@@ -199,7 +201,7 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   <div class="wrap">
     <div class="head">
       <h2>What I can do for you</h2>
-      <p>Each service has a clear scope, clear deliverables and an agreed timeline before any work starts.</p>
+      <p>You don't need all of it. Pick only the parts you need, and I can work as your solo consultant or join your project team.</p>
     </div>
     <div class="svc" id="svc"></div>
   </div>
@@ -263,8 +265,8 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <h2>Tell me what you are building</h2>
-      <p>A new system, a process that needs fixing, or a release that needs testing. Send a short message and we can schedule a free 30-minute call.</p>
+      <h2>Want your business more organised, efficient and insightful?</h2>
+      <p>Messy reports, manual data, or a system that needs testing. Send a short message and we can talk it through in a free 30-minute call.</p>
       <a class="btn solid wa" href="https://wa.me/6285121807173" data-msg="Hi Satria, I'd like to book a free 30-minute consultation." target="_blank" rel="noopener">Book a free 30-min call</a>
     </div>
     <div class="ways">
@@ -303,13 +305,16 @@ const ICON={
   doc:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   check:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>',
-  team:'<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6"/>'
+  app:'<path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM10 18h4"/>',
+  server:'<path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 10v4"/>'
 };
+/* Video personal branding (konsultan-bisnis-sistem). Unggah ke YouTube, lalu tempel link-nya di url. */
+const intro={n:"From messy to sorted",url:"",d:"A one-minute introduction to how I help businesses get organised, efficient and insightful."};
 const svcs=[
-  {i:"doc",n:"System requirements & blueprint",for:"Businesses planning a new app or replacing spreadsheets, before talking to a developer.",get:["Current and future process map","BRD, ERD and user stories","Clickable wireframes in Figma"],fmt:"Fixed-scope project",url:""},
-  {i:"chart",n:"Monitoring dashboard",for:"Owners who want to see bookings, stock, shipments or sales at a glance, every day.",get:["Looker Studio dashboard on your sheets or database","Key metrics agreed with you","Handover so your team can maintain it"],fmt:"Fixed-scope project",url:""},
-  {i:"check",n:"QA & UAT before launch",for:"Businesses and vendors about to release a system or a major update.",get:["Test scenarios and test scripts","Manual and regression testing with bug reports","UAT coordination through to sign-off"],fmt:"Per release",url:""},
-  {i:"team",n:"BA & QA support for software houses",for:"Software houses and IT vendors short on analysts for a client project.",get:["Requirement workshops with your client","BRD, API documentation and test scripts","Working within your team's tools and rhythm"],fmt:"Per project or monthly",url:""}
+  {i:"chart",n:"Monitoring dashboards",for:"Seeing finance, sales performance, inventory and vendor data in one place, without manual reports.",get:["Dashboards for finance, sales, inventory, vendors and more","Key metrics agreed with you","Handover so your team can keep it running"],fmt:"Fixed-scope project",url:""},
+  {i:"app",n:"Apps, from mockup to launch",for:"Building a mobile or desktop app that fits the way your business actually works.",get:["Process map and clear requirements","Mockups you can click through in Figma","Build coordination through to a working app"],fmt:"Per project",url:""},
+  {i:"check",n:"Testing & user manuals",for:"Making sure a new system works before your team relies on it.",get:["Test scenarios and bug reports","User acceptance testing through to sign-off","A user manual your staff can follow"],fmt:"Per release",url:""},
+  {i:"server",n:"IT infrastructure for business",for:"Keeping daily operations running with a reliable IT setup.",get:["Office network setup","Local server","Data backup routine"],fmt:"Per project",url:""}
 ];
 /* Proyek diambil dari CV. Ubah teks "rel" kalau ingin menyesuaikan target klien. */
 const projects=[
@@ -383,6 +388,8 @@ document.getElementById("svc").innerHTML=svcs.map((s,i)=>{
   if(parse(s.url)){const k=all.push({n:s.n,url:s.url,d:s.for,p:i})-1;watch=`<button class="watch" data-i="${k}">Watch explainer</button>`;}
   return `<article class="sv"><div class="t"><span class="ic"><svg viewBox="0 0 24 24">${ICON[s.i]}</svg></span><h3>${esc(s.n)}</h3></div><p class="for"><b>For:</b> ${esc(s.for)}</p><div class="get">You get</div><ul>${s.get.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="foot"><span class="pill">${esc(s.fmt)}</span><div class="acts">${watch}<a class="btn sm" href="${esc(waLink("Hi Satria, I'm interested in your \""+s.n+"\" service."))}" target="_blank" rel="noopener">Ask about this</a></div></div></article>`;
 }).join("");
+/* tombol video perkenalan di hero */
+if(parse(intro.url)){const k=all.push({...intro,p:0})-1;const b=document.getElementById("introBtn");b.hidden=false;b.dataset.i=k;b.classList.add("watchbtn");document.getElementById("svcBtn").hidden=true;}
 /* proyek */
 document.getElementById("proj").innerHTML=projects.map(p=>`<article class="pj"><h3>${esc(p.n)}</h3><div class="where">${esc(p.w)}</div><p>${esc(p.d)}</p><div class="rel">${esc(p.rel)}</div></article>`).join("");
 document.getElementById("skills").innerHTML=skills.map(([a,b])=>`<div class="facet"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
@@ -408,7 +415,7 @@ if(live.length>=3){
 /* pemutar video */
 const dlg=document.getElementById("dlg"),player=document.getElementById("player"),dlink=document.getElementById("dlink");
 document.body.addEventListener("click",e=>{
-  const f=e.target.closest(".frame,.watch");if(!f||f.closest("dialog"))return;
+  const f=e.target.closest(".frame,.watch,.watchbtn");if(!f||f.closest("dialog"))return;
   const v=all[+f.dataset.i];if(!v)return;const m=parse(v.url);if(!m)return;
   document.getElementById("dtitle").textContent=v.n;
   document.getElementById("ddesc").textContent=v.d||"";
