@@ -36,15 +36,15 @@ p,li,.facet span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto
 .btn.sm{min-height:38px;padding:0 14px;font-size:13px}
 .btn:focus-visible,.chip:focus-visible,.frame:focus-visible,.ways a:focus-visible,.mode:focus-visible,.watch:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
 nav{position:sticky;top:0;z-index:20;background:var(--cob);color:var(--ink);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-.logo{font:800 18px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav .wrap{display:flex;align-items:center;gap:12px 20px;min-height:60px;flex-wrap:nowrap}
+.logo{font:800 18px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
 .logo i{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px color-mix(in srgb,var(--rec) 25%,transparent)}
 .links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;font-size:14px}
 .links a{text-decoration:none;opacity:.85;padding:6px 0}
 .links a:hover{opacity:1;text-decoration:underline}
 .mode{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--glass);color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
 .mode svg{width:16px;height:16px}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{display:flex;gap:6px;align-items:center;flex:none}
 .mode .sun{display:none}
 .mode.dark .sun{display:block}
 .mode.dark .moon{display:none}
@@ -122,7 +122,17 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wra
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px 48px;align-items:start}
+.ana.novid{grid-template-columns:minmax(0,1fr)}
+.atxt{display:grid;gap:14px;align-content:start}
+.atxt>p{color:var(--mute)}
+.pts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.ana.novid .pts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:3px;text-align:left}
+.pts b{font-size:14px}
+.pts span{font-size:13.5px;color:var(--mute);text-align:justify;hyphens:auto}
+.vlbl{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 /* kontak */
 .contact{background:var(--cob)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
@@ -146,10 +156,11 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 .dlg .info{display:grid;gap:12px;align-content:start}
 .dlg .info p{color:var(--mute)}
 .x{justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:22px;cursor:pointer}
-@media(max-width:860px){.top,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ana,.ana.novid .pts{grid-template-columns:minmax(0,1fr)}.top,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.svc,.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.about{display:flow-root}.portrait{float:left;width:132px;margin:4px 16px 8px 0}.sum{display:block}.sum h2{margin-bottom:10px}.sum p+p{margin-top:10px}}
-@media(max-width:600px){.links{display:none}.tools{margin-left:auto}.tl::before{display:none}.tl{gap:8px}.job{padding:10px;gap:6px}.logo2{width:44px;height:44px;font-size:14px}.job h3{font-size:13.5px}.job .co,.job time{font-size:12.5px}.job time{white-space:normal}.sum p{font-size:15px}.dlg{grid-template-columns:minmax(0,1fr)}.player{max-width:240px;width:100%;justify-self:center}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.tools{margin-left:auto}.logo{font-size:16px}.mode{min-height:32px;padding:0 10px;font-size:12px;gap:5px}.mode svg{width:14px;height:14px}#modeTxt{min-width:3.4em;text-align:left}.tl::before{display:none}.tl{gap:8px}.job{padding:10px;gap:6px}.logo2{width:44px;height:44px;font-size:14px}.job h3{font-size:13.5px}.job .co,.job time{font-size:12.5px}.job time{white-space:normal}.sum p{font-size:15px}.dlg{grid-template-columns:minmax(0,1fr)}.player{max-width:240px;width:100%;justify-self:center}}
+@media(max-width:360px){#modeTxt{display:none}}
 @media(max-width:480px){.portrait{width:108px;margin-right:14px}.sum p{font-size:14.5px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame .play{transition:none}}
 </style>
@@ -159,7 +170,7 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Satria Prawira</a>
     <div class="links">
-      <a href="#services" data-t="navServices">Services</a><a href="#projects" data-t="navProjects">Projects</a><a href="#about" data-t="navAbout">About</a><a href="#videos" id="navVideos" data-t="navVideos" hidden>Videos</a><a href="#contact" data-t="navContact">Contact</a>
+      <a href="#services" data-t="navServices">Services</a><a href="#projects" data-t="navProjects">Projects</a><a href="#videos" id="navVideos" data-t="navVideos">Data</a><a href="#about" data-t="navAbout">About</a><a href="#contact" data-t="navContact">Contact</a>
     </div>
     <div class="tools">
       <button class="mode" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">
@@ -178,7 +189,7 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
 <header class="hero band" id="top">
   <div class="wrap top">
     <div>
-      <h1 data-t="h1">Hi, I'm Satria. I help companies plan, document and test their systems.</h1>
+      <h1 data-t="h1">Hi, I'm Satria. I help your business run more smoothly with the right digital systems.</h1>
       <p class="role" data-t="role">7+ years as a business analyst, QA specialist and project manager. I help businesses tidy up their processes, get their systems working, and see their data clearly.</p>
       <div class="cta">
         <a class="btn solid wa" href="https://wa.me/6285121807173" data-t="book" data-m="msgBook" target="_blank" rel="noopener">Book a free 30-min call</a>
@@ -224,7 +235,27 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   </div>
 </section>
 
-<section class="band" id="how">
+<section class="band" id="videos">
+  <div class="wrap">
+    <div class="ana" id="ana">
+      <div class="atxt">
+        <h2 data-t="vidH">From data to decisions</h2>
+        <p data-t="vidP">x</p>
+        <ul class="pts">
+          <li><b data-t="pt1h">x</b><span data-t="pt1p">x</span></li>
+          <li><b data-t="pt2h">x</b><span data-t="pt2p">x</span></li>
+          <li><b data-t="pt3h">x</b><span data-t="pt3p">x</span></li>
+        </ul>
+      </div>
+      <div class="vbox" id="vbox" hidden>
+        <div class="vlbl" data-t="vidL">Portfolio recaps in 1 minute</div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="how">
   <div class="wrap">
     <div class="head"><h2 data-t="howH">How we work together</h2></div>
     <div class="steps">
@@ -235,7 +266,7 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   </div>
 </section>
 
-<section class="band tint" id="about">
+<section class="band" id="about">
   <div class="wrap">
     <div class="about">
       <div class="portrait"><img src="foto.jpg" alt="Satria Iman Prawira" width="255" height="255"></div>
@@ -249,23 +280,13 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
   </div>
 </section>
 
-<section class="band" id="experience">
+<section class="band tint" id="experience">
   <div class="wrap">
     <div class="head">
       <h2 data-t="expH">Work experience</h2>
       <p data-t="expP">Selected roles. My full work history and recommendations are on <a href="https://www.linkedin.com/in/satria-perwira-72bb501b3/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
     <div class="tl" id="tl"></div>
-  </div>
-</section>
-
-<section class="band tint" id="videos" hidden>
-  <div class="wrap">
-    <div class="head">
-      <h2 data-t="vidH">Short videos</h2>
-      <div class="filters" id="filters" role="group" aria-label="Filter"></div>
-    </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -310,15 +331,16 @@ dialog::backdrop{background:rgba(15,18,22,.6)}
    - Instagram Reels          : https://www.instagram.com/reel/XXXXXXX/
    - intro.url : tombol "Watch 1-min intro" muncul di bagian atas.
    - svcs.url  : tombol "Watch explainer" muncul di kartu layanan.
-   - videos    : bagian Short videos baru tampil kalau minimal 3 link terisi.
+   - videos    : maks. 4 video rekap portofolio (1 menit). Kotak video tampil
+                 di samping teks data analitik begitu minimal 1 link terisi.
    ===================================================================== */
 const T={
   navServices:{en:"Services",id:"Layanan"},
   navProjects:{en:"Projects",id:"Proyek"},
   navAbout:{en:"About",id:"Tentang"},
-  navVideos:{en:"Videos",id:"Video"},
+  navVideos:{en:"Data",id:"Data"},
   navContact:{en:"Contact",id:"Kontak"},
-  h1:{en:"Hi, I'm Satria. I help companies plan, document and test their systems.",id:"Halo, saya Satria. Saya membantu perusahaan merencanakan, mendokumentasikan, dan menguji sistem mereka."},
+  h1:{en:"Hi, I'm Satria. I help your business run more smoothly with the right digital systems.",id:"Halo, saya Satria. Saya bantu bisnis Anda berjalan lebih lancar lewat sistem digital yang tepat."},
   role:{en:"7+ years as a business analyst, QA specialist and project manager. I help businesses tidy up their processes, get their systems working, and see their data clearly.",id:"Berpengalaman 7+ tahun sebagai business analyst, QA specialist, dan project manager. Saya membantu bisnis merapikan proses, membuat sistemnya berjalan baik, dan membaca datanya dengan jelas."},
   book:{en:"Book a free 30-min call",id:"Konsultasi gratis 30 menit"},
   intro:{en:"Watch 1-min intro",id:"Tonton intro 1 menit"},
@@ -344,7 +366,15 @@ const T={
   a2:{en:"Master of Communication Management from the University of Indonesia and Bachelor of Informatics Engineering from Gunadarma University, so I am comfortable speaking both business and technical language. Based in Jakarta.",id:"Lulusan Magister Manajemen Komunikasi Universitas Indonesia dan Sarjana Teknik Informatika Universitas Gunadarma, sehingga terbiasa berbicara dengan bahasa bisnis maupun bahasa teknis. Berdomisili di Jakarta."},
   expH:{en:"Work experience",id:"Pengalaman kerja"},
   expP:{en:'Selected roles. My full work history and recommendations are on <a href="https://www.linkedin.com/in/satria-perwira-72bb501b3/" target="_blank" rel="noopener">LinkedIn</a>.',id:'Posisi pilihan. Riwayat kerja lengkap dan rekomendasi ada di <a href="https://www.linkedin.com/in/satria-perwira-72bb501b3/" target="_blank" rel="noopener">LinkedIn</a>.'},
-  vidH:{en:"Short videos",id:"Video singkat"},
+  vidH:{en:"From data to decisions",id:"Dari data jadi keputusan"},
+  vidP:{en:"A monitoring dashboard turns daily data, such as sales, stock, finance or vendors, into numbers and charts you can read in seconds. Management no longer has to wait for the month-end report to know what is happening.",id:"Dashboard monitoring mengubah data harian, seperti penjualan, stok, keuangan, atau vendor, menjadi angka dan grafik yang bisa dibaca dalam hitungan detik. Manajemen tidak perlu lagi menunggu laporan akhir bulan untuk tahu kondisi bisnis."},
+  pt1h:{en:"Key KPIs on one screen",id:"KPI utama dalam satu layar"},
+  pt1p:{en:"Revenue, stock or targets at a glance, updated automatically.",id:"Omzet, stok, atau target terlihat sekilas dan diperbarui otomatis."},
+  pt2h:{en:"Spot trends and problems early",id:"Tren dan masalah cepat terlihat"},
+  pt2p:{en:"A drop in sales or low stock shows up before it becomes a problem.",id:"Penjualan turun atau stok menipis ketahuan sebelum jadi masalah."},
+  pt3h:{en:"Many sources, one view",id:"Banyak sumber, satu tampilan"},
+  pt3p:{en:"Spreadsheets, apps and other systems combined in Looker Studio or Tableau.",id:"Spreadsheet, aplikasi, dan sistem lain digabung di Looker Studio atau Tableau."},
+  vidL:{en:"Portfolio recaps in 1 minute",id:"Rekap portofolio dalam 1 menit"},
   ctH:{en:"Want your business more organised, efficient and insightful?",id:"Ingin bisnis Anda lebih rapi, efisien, dan insightful?"},
   ctP:{en:"Messy reports, manual data, or a system that needs testing. Send a short message and we can talk it through in a free 30-minute call.",id:"Laporan berantakan, data masih manual, atau sistem yang perlu diuji. Kirim pesan singkat, lalu kita bahas dalam konsultasi gratis 30 menit."},
   foot:{en:"Also open to full-time roles in Singapore and Malaysia.",id:"Juga terbuka untuk posisi penuh waktu di Singapura dan Malaysia."},
@@ -360,13 +390,12 @@ const T={
   play:{en:"Play video",id:"Putar video"},
   openOn:{en:"Open on",id:"Buka di"},
   close:{en:"Close",id:"Tutup"},
-  series:{en:"A short video from the {x} series.",id:"Video singkat dari seri {x}."},
   dark:{en:"Dark",id:"Gelap"},
   light:{en:"Light",id:"Terang"},
   toDark:{en:"Switch to dark mode",id:"Ganti ke mode gelap"},
   toLight:{en:"Switch to light mode",id:"Ganti ke mode terang"},
   langOther:{en:"Ganti ke Bahasa Indonesia",id:"Switch to English"},
-  desc:{en:"Satria Iman Prawira helps companies plan, document and test their systems: monitoring dashboards, apps, testing and IT infrastructure.",id:"Satria Iman Prawira membantu perusahaan merencanakan, mendokumentasikan, dan menguji sistem: dashboard monitoring, aplikasi, pengujian, dan infrastruktur IT."}
+  desc:{en:"Satria Iman Prawira helps businesses run more smoothly with the right digital systems: monitoring dashboards, apps, testing and IT infrastructure.",id:"Satria Iman Prawira membantu bisnis berjalan lebih lancar lewat sistem digital yang tepat: dashboard monitoring, aplikasi, pengujian, dan infrastruktur IT."}
 };
 const ICON={
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -393,7 +422,7 @@ const svcs=[
    get:{en:["Test scenarios and bug reports","User acceptance testing through to sign-off","A user manual your staff can follow"],id:["Skenario uji dan laporan bug","User acceptance testing sampai sign-off","Manual penggunaan yang mudah diikuti staf"]},
    fmt:{en:"Per release",id:"Per rilis"}},
   {i:"server",url:"",
-   n:{en:"IT infrastructure for business",id:"Infrastruktur IT bisnis"},
+   n:{en:"IT infrastructure for business (teamwork)",id:"Infrastruktur IT bisnis (kerja tim)"},
    for:{en:"Keeping daily operations running with a reliable IT setup.",id:"Menjaga operasional harian tetap berjalan dengan infrastruktur IT yang andal."},
    get:{en:["Office network setup","Local server","Data backup routine"],id:["Instalasi jaringan kantor","Server lokal","Rutinitas backup data"]},
    fmt:{en:"Per project",id:"Per proyek"}}
@@ -418,14 +447,14 @@ const projects=[
    rel:{en:"The testing discipline vendors need before handing a system to their client.",id:"Disiplin pengujian yang dibutuhkan vendor sebelum menyerahkan sistem ke klien."}}
 ];
 const videos=[
-  {k:"Business Analysis",url:"",n:{en:"What is a BRD?",id:"Apa itu BRD?"}},
-  {k:"Business Analysis",url:"",n:{en:"Writing user stories",id:"Menulis user story"}},
-  {k:"Business Analysis",url:"",n:{en:"Reading an ERD",id:"Membaca ERD"}},
-  {k:"QA & Testing",url:"",n:{en:"UAT vs SIT",id:"UAT vs SIT"}},
-  {k:"QA & Testing",url:"",n:{en:"Clean test scripts",id:"Test script yang rapi"}},
-  {k:"QA & Testing",url:"",n:{en:"Bug reports devs love",id:"Laporan bug yang disukai developer"}},
-  {k:"Tools",url:"",n:{en:"Looker Studio from scratch",id:"Looker Studio dari nol"}},
-  {k:"Tools",url:"",n:{en:"API testing with Postman",id:"Uji API dengan Postman"}}
+  {url:"",n:{en:"Monitoring dashboard, BAZNAS",id:"Dashboard monitoring BAZNAS"},
+   d:{en:"Recap of the real-time revenue and donation dashboard built in Looker Studio.",id:"Rekap dashboard pendapatan dan donasi real-time yang dibangun di Looker Studio."}},
+  {url:"",n:{en:"Command centre, KORLANTAS",id:"Command center KORLANTAS"},
+   d:{en:"Recap of the mobile app and web command centre used during national events.",id:"Rekap aplikasi mobile dan command center web yang dipakai saat event nasional."}},
+  {url:"",n:{en:"Asset & e-procurement modules",id:"Modul aset & e-procurement"},
+   d:{en:"Recap of fixed asset and e-procurement workflows with an external vendor.",id:"Rekap alur aset tetap dan e-procurement bersama vendor eksternal."}},
+  {url:"",n:{en:"Digital banking UAT",id:"UAT digital banking"},
+   d:{en:"Recap of UAT and closed beta testing before a digital banking launch.",id:"Rekap UAT dan closed beta testing sebelum rilis digital banking."}}
 ];
 const skills=[
   {n:{en:"Business Analysis",id:"Business Analysis"},d:{en:"Requirement gathering, gap analysis, BRD, ERD, process mapping, use cases, user stories",id:"Requirement gathering, gap analysis, BRD, ERD, pemetaan proses, use case, user story"}},
@@ -479,15 +508,13 @@ const frame=(v,p)=>{
   const img=m&&m.thumb?`<img src="${esc(m.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:"";
   return `<button class="frame" data-i="${i}" aria-label="${esc(t("play"))}: ${esc(L(v.n))}">${poster(p,i+1)}${img}<span class="tag"><i></i>${esc(m.src)}</span><span class="play"></span><span class="cap">${esc(L(v.n))}</span></button>`;
 };
-const live=videos.filter(v=>parse(v.url));
-let cur="all";
-const fEl=document.getElementById("filters"),gEl=document.getElementById("grid");
-const pIdx={"Business Analysis":0,"QA & Testing":2,"Tools":3};
+const live=videos.filter(v=>parse(v.url)).slice(0,4);
+const gEl=document.getElementById("grid");
 const renderVideos=()=>{
-  if(live.length<3)return;
-  const cats=["all",...new Set(live.map(w=>w.k))];
-  fEl.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c==="all"?t("all"):c)}</button>`).join("");
-  gEl.innerHTML=live.filter(w=>cur==="all"||w.k===cur).map((w,i)=>frame({...w,d:{en:T.series.en.replace("{x}",w.k),id:T.series.id.replace("{x}",w.k)}},(pIdx[w.k]??5)+(i%2?4:0))).join("");
+  const has=live.length>0;
+  document.getElementById("vbox").hidden=!has;
+  document.getElementById("ana").classList.toggle("novid",!has);
+  gEl.innerHTML=live.map((w,i)=>frame(w,i*2)).join("");
 };
 const render=()=>{
   all=[];
@@ -513,11 +540,10 @@ const render=()=>{
     const th=j.logo?`<img src="${esc(j.logo)}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff">`:esc(j.m);
     return `<article class="job"><div class="logo2" style="background:linear-gradient(135deg,${b},${a})">${th}</div><h3>${esc(L(j.r))}${j.now?`<span class="now">${esc(t("now"))}</span>`:""}</h3><div class="co">${esc(L(j.c))}</div><time>${esc(L(j.t))}</time></article>`;
   }).join("");
-  if(live.length>=3){document.getElementById("videos").hidden=false;document.getElementById("navVideos").hidden=false;renderVideos();}
+  renderVideos();
 };
 render();
 document.getElementById("lang").addEventListener("click",()=>{lang=lang==="en"?"id":"en";try{localStorage.setItem("lang",lang);}catch(e){}render();});
-fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderVideos();});
 /* pemutar video */
 const dlg=document.getElementById("dlg"),player=document.getElementById("player"),dlink=document.getElementById("dlink");
 document.body.addEventListener("click",e=>{
