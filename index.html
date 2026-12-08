@@ -150,7 +150,7 @@ dialog{border:0;padding:0;border-radius:20px;background:var(--card);color:var(--
 dialog::backdrop{background:rgba(15,18,22,.6)}
 .dlg{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;padding:18px}
 .player{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .player .frame{cursor:default;height:100%}
 .player .play{display:none}
 .dlg .info{display:grid;gap:12px;align-content:start}
@@ -446,15 +446,16 @@ const projects=[
    d:{en:"Coordinated UAT and closed beta testing for loan channeling and Tokopedia payment binding, and prepared root cause analysis for production issues.",id:"Mengoordinasikan UAT dan closed beta testing untuk loan channeling dan Tokopedia payment binding, serta menyusun root cause analysis untuk masalah produksi."},
    rel:{en:"The testing discipline vendors need before handing a system to their client.",id:"Disiplin pengujian yang dibutuhkan vendor sebelum menyerahkan sistem ke klien."}}
 ];
+/* url boleh link YouTube/TikTok/Instagram, atau file video di repo ini (videos/xxx.mp4, poster = .jpg bernama sama). */
 const videos=[
-  {url:"",n:{en:"Monitoring dashboard, BAZNAS",id:"Dashboard monitoring BAZNAS"},
-   d:{en:"Recap of the real-time revenue and donation dashboard built in Looker Studio.",id:"Rekap dashboard pendapatan dan donasi real-time yang dibangun di Looker Studio."}},
-  {url:"",n:{en:"Command centre, KORLANTAS",id:"Command center KORLANTAS"},
-   d:{en:"Recap of the mobile app and web command centre used during national events.",id:"Rekap aplikasi mobile dan command center web yang dipakai saat event nasional."}},
-  {url:"",n:{en:"Asset & e-procurement modules",id:"Modul aset & e-procurement"},
-   d:{en:"Recap of fixed asset and e-procurement workflows with an external vendor.",id:"Rekap alur aset tetap dan e-procurement bersama vendor eksternal."}},
-  {url:"",n:{en:"Digital banking UAT",id:"UAT digital banking"},
-   d:{en:"Recap of UAT and closed beta testing before a digital banking launch.",id:"Rekap UAT dan closed beta testing sebelum rilis digital banking."}}
+  {url:"videos/video-1.mp4",n:{en:"Collection monitoring dashboard",id:"Dashboard monitoring penghimpunan"},
+   d:{en:"A full year of collections by region and channel, target versus actual, plus a real-time disaster relief dashboard.",id:"Penghimpunan setahun penuh per wilayah dan kanal, target dibanding realisasi, plus dashboard bantuan bencana real-time."}},
+  {url:"videos/video-2.mp4",n:{en:"Traffic operations command centre",id:"Pusat kendali operasi lalu lintas"},
+   d:{en:"A web command centre and a field officer app: reports, panic button, road hazard markers and daily coordination.",id:"Dashboard pusat kendali dan aplikasi petugas lapangan: laporan, tombol panik, penanda titik rawan, dan koordinasi harian."}},
+  {url:"videos/video-3.mp4",n:{en:"Employee app & internal systems",id:"Aplikasi karyawan & sistem internal"},
+   d:{en:"Leave, overtime and reimbursement requests with tiered approval, internal memos, single sign-on and the office agenda in one app.",id:"Pengajuan izin, cuti, lembur, dan reimburse dengan persetujuan berjenjang, memo internal, single sign-on, dan agenda kantor dalam satu aplikasi."}},
+  {url:"videos/video-4.mp4",n:{en:"Business analysis, QA & user manual",id:"Analisis bisnis, QA & manual"},
+   d:{en:"Case study Satset Order: flowchart, BRD and ERD, testing with the engineer, API checks, and a user manual for the handover.",id:"Studi kasus Satset Order: flowchart, BRD, dan ERD, pengujian bersama engineer, cek API, sampai buku manual untuk serah terima."}}
 ];
 const skills=[
   {n:{en:"Business Analysis",id:"Business Analysis"},d:{en:"Requirement gathering, gap analysis, BRD, ERD, process mapping, use cases, user stories",id:"Requirement gathering, gap analysis, BRD, ERD, pemetaan proses, use case, user story"}},
@@ -494,6 +495,7 @@ const parse=u=>{
   if(m=u.match(/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/))return{src:"YouTube",embed:"https://www.youtube.com/embed/"+m[1]+"?rel=0",thumb:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg",url:u};
   if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return{src:"TikTok",embed:"https://www.tiktok.com/embed/v2/"+m[1],url:u};
   if(m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/))return{src:"Instagram",embed:"https://www.instagram.com/reel/"+m[1]+"/embed",url:u};
+  if(/\.(mp4|webm)$/i.test(u))return{src:"Video",file:u,thumb:u.replace(/\.(mp4|webm)$/i,".jpg"),url:u};
   return{src:"Link",url:u};
 };
 let uid=0;
@@ -552,9 +554,10 @@ document.body.addEventListener("click",e=>{
   document.getElementById("dtitle").textContent=L(v.n);
   document.getElementById("ddesc").textContent=L(v.d)||"";
   dlink.textContent="";
-  if(m.embed)player.innerHTML=`<iframe src="${esc(m.embed)}" title="${esc(L(v.n))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  if(m.file)player.innerHTML=`<video src="${esc(m.file)}" poster="${esc(m.thumb)}" controls autoplay playsinline preload="metadata" title="${esc(L(v.n))}"></video>`;
+  else if(m.embed)player.innerHTML=`<iframe src="${esc(m.embed)}" title="${esc(L(v.n))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   else player.innerHTML=`<div class="frame">${poster(v.p,99)}<span class="tag"><i></i>${esc(m.src)}</span><span class="cap">${esc(L(v.n))}</span></div>`;
-  const a=document.createElement("a");a.className="btn solid";a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=t("openOn")+" "+m.src;dlink.appendChild(a);
+  if(!m.file){const a=document.createElement("a");a.className="btn solid";a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=t("openOn")+" "+m.src;dlink.appendChild(a);}
   try{dlg.showModal();}catch(err){dlg.setAttribute("open","");}
 });
 dlg.addEventListener("close",()=>{player.innerHTML="";});
